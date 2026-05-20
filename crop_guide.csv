@@ -1,0 +1,16 @@
+crop,water_requirement,fertilizer_timing,harvest_time
+Rice,High water (keep field flooded),Apply nitrogen in 3 stages,120-130 days
+Cotton,Moderate irrigation every 7-10 days,Apply NPK at early growth stage,150-180 days
+Soybean,Low to moderate water,Apply DAP at sowing stage,85-100 days
+Wheat,Moderate irrigation every 10-15 days,Apply urea after 20-25 days,100-120 days
+Gram,Low water requirement,Apply DAP during sowing,90-110 days
+Sunflower,Low irrigation,Apply phosphorus fertilizer early,80-100 days
+Sugarcane,Heavy irrigation regularly,Apply urea and organic fertilizer,10-12 months
+Maize,Water every 7-8 days,Apply NPK at 20-25 days,90-100 days
+Vegetables,Frequent light irrigation,Use compost and organic fertilizer,60-90 days
+Lentils,Low water requirement,Apply compost during sowing,100-110 days
+Barley,Moderate irrigation,Apply nitrogen fertilizer,90-110 days
+Mustard,Low irrigation,Apply NPK during sowing,80-90 days
+Groundnut,Moderate water,Apply gypsum and organic fertilizer,100-120 days
+Millets,Low water requirement,Apply compost and minimal fertilizer,70-90 days
+Pulses,Low water requirement,Apply organic fertilizer at sowing,70-100 days

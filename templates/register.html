@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgroGuide | Register</title>
+
+<style>
+body {
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:url("{{url_for('static',filename='img/farm.jpg')}}") no-repeat center center fixed;
+    background-size:cover;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.register-container {
+    background:rgba(255,255,255,0.95);
+    padding:40px;
+    border-radius:10px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+h2 {
+    color:#2e7d32;
+    margin-bottom:20px;
+}
+
+.input-box {
+    margin-bottom:15px;
+    text-align:left;
+}
+
+label {
+    display:block;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.input-box input {
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+    box-sizing:border-box;
+}
+
+.password-box {
+    position:relative;
+}
+
+.toggle-password {
+    position:absolute;
+    right:10px;
+    top:35px;
+    cursor:pointer;
+}
+
+button {
+    width:100%;
+    padding:10px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#1b5e20;
+}
+
+a {
+    color:#2e7d32;
+    text-decoration:none;
+}
+
+a:hover {
+    text-decoration:underline;
+}
+
+@media (max-width: 400px) {
+    .register-container {
+        width:90%;
+        padding:20px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="register-container">
+<h2>AgroGuide Register</h2>
+
+<form action="/register_user" method="POST" onsubmit="return validateForm()">
+
+<div class="input-box">
+    <label>Full Name</label>
+    <input type="text" name="fullname" id="fullname" required>
+</div>
+
+<div class="input-box">
+    <label>Email</label>
+    <input type="email" name="email" id="email" required>
+</div>
+
+<div class="input-box">
+    <label>Username</label>
+    <input type="text" name="username" id="username" required>
+</div>
+
+<div class="input-box password-box">
+    <label>Password</label>
+    <input type="password" name="password" id="password" required>
+    <span class="toggle-password" onclick="togglePassword(this)">👁</span>
+</div>
+
+<div class="input-box password-box">
+    <label>Confirm Password</label>
+    <input type="password" name="confirm_password" id="confirm_password" required>
+    <span class="toggle-password" onclick="togglePassword(this)">👁</span>
+</div>
+
+<div class="input-box">
+    <label>City</label>
+    <input type="text" name="city" id="city" required>
+</div>
+
+<button type="submit">Register</button>
+
+</form>
+
+<p>Already have an account? <a href="/">Login</a></p>
+
+</div>
+
+<script>
+function togglePassword(span){
+    let field = span.previousElementSibling;
+    field.type = field.type === "password" ? "text" : "password";
+}
+
+function validateForm(){
+    let fullname = document.getElementById("fullname").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let confirm = document.getElementById("confirm_password").value.trim();
+    let city = document.getElementById("city").value.trim();
+
+    // Full Name
+    if(fullname.length < 3){
+        alert("Full name must be at least 3 characters.");
+        return false;
+    }
+
+    // Email validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!emailPattern.test(email)){
+        alert("Enter a valid email address.");
+        return false;
+    }
+
+    // Username
+    if(username.length < 3){
+        alert("Username must be at least 3 characters long.");
+        return false;
+    }
+
+    // Password validation
+    let specialCharPattern = /[!@#$%^&*(),.?":{}|<>]/;
+    if(password.length < 8){
+        alert("Password must be at least 8 characters long.");
+        return false;
+    }
+
+    if(!specialCharPattern.test(password)){
+        alert("Password must contain at least one special character.");
+        return false;
+    }
+
+    // Confirm Password
+    if(password !== confirm){
+        alert("Passwords do not match!");
+        return false;
+    }
+
+    // City
+    if(city.length < 2){
+        alert("Please enter a valid city.");
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>

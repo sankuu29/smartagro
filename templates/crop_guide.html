@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crop Guide</title>
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:Arial;
+    background:url("{{ url_for('static', filename='img/farm.jpg') }}") no-repeat center;
+    background-size:cover;
+}
+
+/* LEFT NAVBAR */
+.navbar{
+    position:fixed;
+    width:220px;
+    height:100%;
+    background:#2e7d32;
+    padding-top:20px;
+}
+
+/* ✅ MENU TITLE WHITE */
+.navbar h2{
+    color:white;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* NAV LINKS */
+.navbar a{
+    display:block;
+    color:white;
+    padding:15px;
+    text-decoration:none;
+}
+
+.navbar a:hover{
+    background:#1b5e20;
+}
+
+/* MAIN AREA */
+.main{
+    margin-left:220px;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* ✅ HEADER RIGHT SIDE */
+.header{
+    display:flex;
+    justify-content:flex-end;
+    padding:15px 30px;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    background:rgba(0,0,0,0.5);
+}
+
+/* CENTER CONTENT */
+.container{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* FORM BOX */
+.form-box{
+    background:rgba(255,255,255,0.9);
+    padding:30px;
+    width:400px;
+    border-radius:12px;
+    text-align:center;
+}
+
+/* INPUT */
+select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1b5e20;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LEFT NAVBAR -->
+<div class="navbar">
+
+    <!-- ✅ WHITE MENU -->
+    <h2>Menu</h2>
+
+    <a href="/home">Home</a>
+    <a href="/input">Crop Input</a>
+    <a href="/crop_recommend">Crop</a>
+    <a href="/fertilizer">Fertilizer Input</a>
+    <a href="/fertilizer_result">Fertilizer Result</a>
+    <a href="/crop_guide"> Guide</a>
+    <a href="/crop_guide_result"> Guide Result</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/about">About Us</a>
+    <a href="/logout">Logout</a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- ✅ RIGHT SIDE TITLE -->
+    <div class="header">
+        AgroGuide 🌱
+    </div>
+
+    <!-- CENTER -->
+    <div class="container">
+        <div class="form-box">
+
+            <h2>Crop Guide 🌿</h2>
+
+            <form action="/crop_guide_result" method="POST">
+
+                <select name="crop" required>
+                    <option value="">Select Crop</option>
+                    {% for crop in crops %}
+                    <option value="{{ crop }}">{{ crop }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Get Details</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

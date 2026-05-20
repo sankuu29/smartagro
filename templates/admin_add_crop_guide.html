@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Crop Guide</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    display:flex;
+    height:100vh;
+    background:#f4f7f5;
+}
+
+.navbar{
+    width:220px;
+    background:#1b5e20;
+    padding-top:20px;
+}
+
+.navbar h2{
+    color:white;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.navbar a{
+    display:block;
+    color:white;
+    padding:12px;
+    text-decoration:none;
+}
+
+.navbar a:hover{
+    background:#2e7d32;
+}
+
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.header{
+    display:flex;
+    justify-content:flex-end;
+    padding:15px 30px;
+    background:#2e7d32;
+    color:white;
+    font-size:22px;
+}
+
+.container{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    width:450px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#2e7d32;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1b5e20;
+}
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Admin</h2>
+    <a href="/admin_dashboard">Dashboard</a>
+    <a href="/admin_users">View Users</a>
+    <a href="/admin_feedback">View Feedback</a>
+    <a href="/admin_crop_data">View Crop Data</a>
+    <a href="/admin_add_crop">Add Crop Data</a>
+    <a href="/admin_crop_guide_data">View Crop Guide</a>
+    <a href="/admin_add_crop_guide">Add Crop Guide</a>
+    <a href="/admin_logout">Logout</a>
+</div>
+
+<div class="main">
+    <div class="header">
+        AgroGuide Admin 🌱
+    </div>
+
+    <div class="container">
+        <div class="box">
+            <h2>Add Crop Guide</h2>
+
+            <form action="/save_crop_guide" method="POST">
+                <input type="text" name="crop" placeholder="Crop Name" required>
+                <input type="text" name="water_requirement" placeholder="Water Requirement" required>
+                <input type="text" name="fertilizer_timing" placeholder="Fertilizer Timing" required>
+                <input type="text" name="harvest_time" placeholder="Harvest Time" required>
+                <button type="submit">Save Crop Guide</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crop Recommendations</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* BODY */
+body{
+font-family: Arial, sans-serif;
+height:100vh;
+background:url("{{ url_for('static', filename='img/farm.jpg') }}") no-repeat center center;
+background-size:cover;
+}
+
+/* OVERLAY */
+.overlay{
+display:flex;
+height:100vh;
+width:100%;
+background:rgba(0,0,0,0.6);
+}
+
+/* LEFT NAVBAR */
+.navbar{
+width:220px;
+background:#1b5e20;
+color:white;
+padding:20px;
+display:flex;
+flex-direction:column;
+}
+
+.navbar h2{
+margin-bottom:20px;
+}
+
+/* NAV LINKS */
+.navbar a{
+color:white;
+text-decoration:none;
+margin:8px 0;
+padding:10px;
+border-radius:5px;
+display:block;
+}
+
+.navbar a:hover{
+background:#2e7d32;
+}
+
+/* MAIN AREA */
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+.header{
+display:flex;
+justify-content:flex-end;
+align-items:center;
+padding:15px 30px;
+background:rgba(0,0,0,0.5);
+color:white;
+}
+
+/* CONTENT */
+.content{
+flex:1;
+padding:20px;
+text-align:center;
+}
+
+/* HEADING */
+h2{
+color:white;
+margin-bottom:20px;
+}
+
+/* TABLE */
+table{
+border-collapse:collapse;
+width:70%;
+margin:20px auto;
+background:white;
+border-radius:10px;
+overflow:hidden;
+}
+
+th, td{
+border:1px solid #2e7d32;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#2e7d32;
+color:white;
+}
+
+p{
+color:white;
+font-size:18px;
+}
+
+/* NEXT BUTTON */
+.next-btn{
+display:inline-block;
+margin-top:30px;
+padding:12px 25px;
+background:#2e7d32;
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-size:16px;
+transition:0.3s;
+}
+
+.next-btn:hover{
+background:#1b5e20;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<!-- LEFT NAVBAR -->
+<div class="navbar">
+  <h2>Menu</h2>
+
+  <a href="/home">Home</a>
+    <a href="/input">Crop Input</a>
+    <a href="/crop_recommend">Crop</a>
+    <a href="/fertilizer">Fertilizer Input</a>
+    <a href="/fertilizer_result">Fertilizer Result</a>
+    <a href="/crop_guide"> Guide</a>
+    <a href="/crop_guide_result"> Guide Result</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/about">About Us</a>
+    <a href="/logout">Logout</a>
+
+
+</div>
+
+<!-- MAIN AREA -->
+<div class="main">
+
+<!-- HEADER -->
+<div class="header">
+<h2>AgroGuide 🌱</h2>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<h2>Recommended Crops 🌾</h2>
+
+{% if crops %}
+<table>
+<tr>
+<th>Crop Name</th>
+<th>Soil Type</th>
+<th>Season</th>
+<th>Rainfall (mm)</th>
+</tr>
+
+{% for crop in crops %}
+<tr>
+<td>{{ crop.crop }}</td>
+<td>{{ crop.soil_type }}</td>
+<td>{{ crop.season }}</td>
+<td>{{ crop.rainfall }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- NEXT BUTTON (only when crops exist) -->
+<a href="/fertilizer" class="next-btn">Next ➡️</a>
+
+{% else %}
+<p>No crops found matching your criteria.</p>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

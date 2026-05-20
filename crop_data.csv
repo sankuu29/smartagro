@@ -1,0 +1,60 @@
+soil_type,season,rainfall,crop,fertilizer
+Black,Kharif,High,Rice,Urea
+Black,Kharif,Medium,Cotton,NPK
+Black,Kharif,Low,Soybean,DAP
+Black,Rabi,High,Wheat,Urea
+Black,Rabi,Medium,Gram,DAP
+Black,Rabi,Low,Sunflower,Super Phosphate
+Black,Summer,High,Sugarcane,Urea
+Black,Summer,Medium,Maize,NPK
+Black,Summer,Low,Vegetables,Compost
+,,,,
+Red,Kharif,High,Groundnut,Urea
+Red,Kharif,Medium,Millets,NPK
+Red,Kharif,Low,Pulses,DAP
+Red,Rabi,High,Wheat,Urea
+Red,Rabi,Medium,Gram,Super Phosphate
+Red,Rabi,Low,Barley,Compost
+Red,Summer,High,Vegetables,Organic Fertilizer
+Red,Summer,Medium,Maize,NPK
+Red,Summer,Low,Millets,Compost
+,,,,
+Alluvial,Kharif,High,Rice,Urea
+Alluvial,Kharif,Medium,Maize,NPK
+Alluvial,Kharif,Low,Pulses,DAP
+Alluvial,Rabi,High,Wheat,Urea
+Alluvial,Rabi,Medium,Mustard,Super Phosphate
+Alluvial,Rabi,Low,Barley,Compost
+Alluvial,Summer,High,Sugarcane,Urea
+Alluvial,Summer,Medium,Vegetables,Organic Fertilizer
+Alluvial,Summer,Low,Fodder Crops,Compost
+,,,,
+Sandy,Kharif,High,Groundnut,Urea
+Sandy,Kharif,Medium,Bajra,NPK
+Sandy,Kharif,Low,Millets,Compost
+Sandy,Rabi,High,Mustard,Urea
+Sandy,Rabi,Medium,Barley,DAP
+Sandy,Rabi,Low,Gram,Compost
+Sandy,Summer,High,Watermelon,Organic Fertilizer
+Sandy,Summer,Medium,Vegetables,NPK
+Sandy,Summer,Low,Bajra,Compost
+,,,,
+Loamy,Kharif,High,Rice,Urea
+Loamy,Kharif,Medium,Maize,NPK
+Loamy,Kharif,Low,Soybean,DAP
+Loamy,Rabi,High,Wheat,Urea
+Loamy,Rabi,Medium,Gram,DAP
+Loamy,Rabi,Low,Mustard,Super Phosphate
+Loamy,Summer,High,Sugarcane,Urea
+Loamy,Summer,Medium,Vegetables,Organic Fertilizer
+Loamy,Summer,Low,Fruits,Compost
+,,,,
+Clay,Kharif,High,Rice,Urea
+Clay,Kharif,Medium,Cotton,NPK
+Clay,Kharif,Low,Soybean,DAP
+Clay,Rabi,High,Wheat,Urea
+Clay,Rabi,Medium,Gram,Super Phosphate
+Clay,Rabi,Low,Lentils,Compost
+Clay,Summer,High,Sugarcane,Urea
+Clay,Summer,Medium,Maize,NPK
+Clay,Summer,Low,Vegetables,Organic Fertilizer

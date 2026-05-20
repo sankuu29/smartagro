@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback | AgroGuide</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+/* BODY */
+body{
+display:flex;
+height:100vh;
+background:url("{{ url_for('static', filename='img/farm.jpg') }}") no-repeat center;
+background-size:cover;
+}
+
+/* LEFT NAVBAR */
+.navbar{
+width:220px;
+background:#1b5e20;
+padding-top:20px;
+}
+
+.navbar h2{
+color:white;
+text-align:center;
+margin-bottom:20px;
+}
+
+.navbar a{
+display:block;
+color:white;
+padding:12px;
+text-decoration:none;
+}
+
+.navbar a:hover{
+background:#2e7d32;
+}
+
+/* MAIN AREA */
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* RIGHT HEADER */
+.header{
+display:flex;
+justify-content:flex-end;
+padding:15px 30px;
+background:rgba(0,0,0,0.5);
+color:white;
+font-size:22px;
+}
+
+/* CENTER CONTENT */
+.container{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* FORM BOX */
+.form-box{
+background:rgba(255,255,255,0.95);
+padding:30px;
+width:400px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+/* INPUT */
+input, textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+/* ⭐ STAR RATING */
+.rating{
+display:flex;
+justify-content:center;
+flex-direction:row-reverse;
+margin:20px 0;
+}
+
+.rating input{
+display:none;
+}
+
+.rating label{
+font-size:40px;
+color:#ccc;
+cursor:pointer;
+transition:0.3s;
+}
+
+/* Hover effect */
+.rating label:hover,
+.rating label:hover ~ label{
+color:#ffcc00;
+}
+
+/* Selected */
+.rating input:checked ~ label{
+color:#ffcc00;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LEFT NAVBAR -->
+<div class="navbar">
+<h2>Menu</h2>
+
+<a href="/home">Home</a>
+    <a href="/input">Crop Input</a>
+    <a href="/crop_recommend">Crop</a>
+    <a href="/fertilizer">Fertilizer Input</a>
+    <a href="/fertilizer_result">Fertilizer Result</a>
+    <a href="/crop_guide"> Guide</a>
+    <a href="/crop_guide_result"> Guide Result</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/about">About Us</a>
+    <a href="/logout">Logout</a>>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HEADER -->
+<div class="header">
+AgroGuide 🌱
+</div>
+
+<!-- FORM -->
+<div class="container">
+
+<div class="form-box">
+
+<h2>Give Feedback 💬</h2>
+
+<form action="/submit_feedback" method="POST">
+
+<input type="text" name="name" placeholder="Your Name" required>
+
+<textarea name="message" placeholder="Write your feedback here..." required></textarea>
+
+<!-- ⭐ RATING -->
+<div class="rating">
+    <input type="radio" name="rating" value="5" id="star5">
+    <label for="star5">★</label>
+
+    <input type="radio" name="rating" value="4" id="star4">
+    <label for="star4">★</label>
+
+    <input type="radio" name="rating" value="3" id="star3">
+    <label for="star3">★</label>
+
+    <input type="radio" name="rating" value="2" id="star2">
+    <label for="star2">★</label>
+
+    <input type="radio" name="rating" value="1" id="star1" required>
+    <label for="star1">★</label>
+</div>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

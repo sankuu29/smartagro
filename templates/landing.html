@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AgroGuide - Welcome</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    scroll-behavior:smooth;
+}
+
+/* BACKGROUND SECTION */
+.hero{
+    height:100vh;
+    background:url("{{ url_for('static', filename='img/farm.jpg') }}") no-repeat center;
+    background-size:cover;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:rgba(0,0,0,0.6);
+    color:white;
+    position:fixed;
+    width:100%;
+}
+
+/* NEW: BUTTON CONTAINER */
+.nav-buttons{
+    margin-right:30px;   /* space from right edge */
+}
+
+.navbar a{
+    text-decoration:none;
+    color:white;
+    margin-left:15px;   /* space between buttons */
+    padding:8px 15px;
+    border-radius:5px;
+}
+
+.login-btn{ background:#28a745; }
+.signup-btn{ background:#007bff; }
+
+/* HERO CONTENT */
+.content{
+    text-align:center;
+    color:white;
+    padding-top:200px;
+}
+
+.content h1{
+    font-size:50px;
+}
+
+.content p{
+    font-size:20px;
+    width:60%;
+    margin:auto;
+}
+
+/* SECTION STYLE */
+.section{
+    padding:80px 40px;
+    text-align:center;
+}
+
+.section h2{
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+/* FEATURES */
+.features{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:250px;
+    padding:20px;
+    margin:15px;
+    background:#f4f4f4;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+.footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO + NAVBAR -->
+<div class="hero">
+
+    <div class="navbar">
+        <h2>🌱 AgroGuide</h2>
+
+        <!-- UPDATED BUTTON WRAPPER -->
+      <div class="nav-buttons">
+         <a href="/login" class="login-btn">Login</a>
+         <a href="/register" class="signup-btn">Sign Up</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h1>Smart Farming Starts Here 🌾</h1>
+        <p>
+            AgroGuide helps farmers choose the best crops and fertilizers 
+            based on soil type,season and rainfall
+        </p>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+    <h2>About AgroGuide</h2>
+    <p>
+        AgroGuide is a smart farming platform designed to help farmers make better decisions.
+        It uses modern technology to recommend the most suitable crops and fertilizers
+        based on soil nutrients, weather conditions, and seasonal changes.
+    </p>
+</div>
+
+<!-- FEATURES -->
+<div class="section" id="features">
+    <h2>Our Features</h2>
+
+    <div class="features">
+        <div class="card">
+            <h3>🌾 Crop Recommendation</h3>
+            <p>Suggests the best crop based on soil data.</p>
+        </div>
+
+        <div class="card">
+            <h3>🧪 Fertilizer Suggestion</h3>
+            <p>Recommends proper fertilizers for better yield.</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Smart Analysis</h3>
+            <p>Uses data to improve farming productivity.</p>
+        </div>
+    </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section" id="how">
+    <h2>How It Works</h2>
+    <p>
+        1. Enter your soil and crop details <br><br>
+        2. System analyzes your data <br><br>
+        3. Get smart crop and fertilizer recommendations instantly
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>© 2026 AgroGuide | Smart Farming System 🌱</p>
+</div>
+
+</body>
+</html>

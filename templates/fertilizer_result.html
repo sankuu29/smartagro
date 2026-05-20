@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fertilizer Recommendation</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, sans-serif;
+}
+
+/* BODY */
+body{
+height:100vh;
+display:flex;
+background: url("{{ url_for('static', filename='img/farm.jpg') }}") no-repeat center center;
+background-size:cover;
+}
+
+/* OVERLAY */
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background: rgba(0,0,0,0.5);
+z-index:0;
+}
+
+/* LEFT NAVBAR */
+.navbar{
+width:220px;
+background:#1b5e20;
+color:white;
+padding:20px;
+display:flex;
+flex-direction:column;
+z-index:1;
+}
+
+.navbar h2{
+margin-bottom:20px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+padding:10px;
+margin:5px 0;
+border-radius:5px;
+}
+
+.navbar a:hover{
+background:#2e7d32;
+}
+
+/* MAIN AREA */
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+.header{
+display:flex;
+justify-content:flex-end;
+align-items:center;
+padding:15px 30px;
+color:white;
+z-index:1;
+}
+
+/* CONTENT */
+.content{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* BOX */
+.container{
+position:relative;
+background:white;
+padding:40px;
+border-radius:15px;
+width:400px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+z-index:1;
+}
+
+/* TEXT */
+h1{
+margin-bottom:20px;
+color:#2e7d32;
+}
+
+p{
+font-size:18px;
+margin:10px 0;
+}
+
+/* LIST STYLE */
+ul{
+list-style-type:none;
+padding:0;
+}
+
+li{
+font-size:20px;
+color:green;
+margin:8px 0;
+font-weight:bold;
+}
+
+/* BUTTON */
+.btn{
+margin-top:20px;
+padding:10px 20px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+text-decoration:none;
+}
+
+.btn:hover{
+background:#1b5e20;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<h2>Menu</h2>
+
+<a href="/home">Home</a>
+<a href="/input">Crop Input</a>
+<a href="/crop_recommend">Crop</a>
+<a href="/fertilizer">Fertilizer Input</a>
+<a href="/crop_guide">Guide</a>
+<a href="/feedback">Feedback</a>
+<a href="/about">About Us</a>
+<a href="/logout">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="header">
+<h2>AgroGuide 🌱</h2>
+</div>
+
+<div class="content">
+
+<div class="container">
+<h1>🌿 Fertilizer Recommendation</h1>
+
+<p><b>Crop:</b> {{ crop }}</p>
+<p><b>Soil Type:</b> {{ soil }}</p>
+<p><b>Season:</b> {{ season }}</p>
+
+<hr><br>
+
+<p><b>Recommended Fertilizers:</b></p>
+
+<!-- ✅ MULTIPLE FERTILIZERS -->
+<ul>
+    {% for f in fertilizers %}
+        <li>{{ f }}</li>
+    {% endfor %}
+</ul>
+
+<a href="/crop_guide" class="btn">Next</a>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

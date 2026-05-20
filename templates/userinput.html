@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Input | AgroGuide</title>
+
+<style>
+
+/* Reset */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* Body */
+body{
+font-family:Arial, sans-serif;
+height:100vh;
+background:url("{{ url_for('static', filename='img/farm.jpg') }}") no-repeat center center;
+background-size:cover;
+display:flex;
+}
+
+/* LEFT NAVBAR */
+.navbar{
+width:220px;
+background:#1b5e20;
+color:white;
+padding:20px;
+display:flex;
+flex-direction:column;
+}
+
+.navbar h2{
+margin-bottom:20px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin:8px 0;
+padding:10px;
+border-radius:5px;
+display:block;
+}
+
+.navbar a:hover{
+background:#2e7d32;
+}
+
+/* MAIN AREA */
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+.header{
+display:flex;
+justify-content:flex-end;
+align-items:center;
+padding:15px 30px;
+background:rgba(0,0,0,0.5);
+color:white;
+}
+
+/* CONTENT CENTER */
+.content{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Overlay */
+.overlay{
+background:rgba(0,0,0,0.6);
+padding:40px;
+border-radius:10px;
+}
+
+/* FORM BOX */
+.container{
+background:white;
+padding:30px 40px;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.3);
+text-align:center;
+width:350px;
+}
+
+.container h2{
+color:#2e7d32;
+margin-bottom:20px;
+}
+
+select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LEFT NAVBAR -->
+<div class="navbar">
+<h2>Menu</h2>
+<a href="/home">Home</a>
+    <a href="/input">Crop Input</a>
+    <a href="/crop_recommend">Crop</a>
+    <a href="/fertilizer">Fertilizer Input</a>
+    <a href="/fertilizer_result">Fertilizer Result</a>
+    <a href="/crop_guide"> Guide</a>
+    <a href="/crop_guide_result"> Guide Result</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/about">About Us</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- MAIN AREA -->
+<div class="main">
+
+<!-- HEADER -->
+<div class="header">
+<h2>AgroGuide 🌱</h2>
+</div>
+
+<!-- FORM -->
+<div class="content">
+<div class="overlay">
+
+<div class="container">
+<h2>Enter Farm Details 🌱</h2>
+
+<form action="/recommend" method="POST">
+
+<select name="soil_type" required>
+<option value="">Select Soil Type</option>
+<option value="Black">Black</option>
+<option value="Red">Red</option>
+<option value="Alluvial">Alluvial</option>
+<option value="Sandy">Sandy</option>
+<option value="Loamy">Loamy</option>
+<option value="Clay">Clay</option>
+</select>
+
+<select name="season" required>
+<option value="">Select Season</option>
+<option value="Kharif">Kharif</option>
+<option value="Rabi">Rabi</option>
+<option value="Summer">Summer</option>
+</select>
+
+<select name="rainfall" required>
+<option value="">Select Rainfall</option>
+<option value="High">High</option>
+<option value="Medium">Medium</option>
+<option value="Low">Low</option>
+</select>
+
+<button type="submit">Get Recommendation</button>
+
+</form>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

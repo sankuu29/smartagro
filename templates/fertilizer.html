@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fertilizer Recommendation</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, sans-serif;
+}
+
+/* BODY */
+body{
+height:100vh;
+display:flex;
+background:url("{{ url_for('static', filename='img/farm.jpg') }}") no-repeat center center;
+background-size:cover;
+}
+
+/* LEFT NAVBAR */
+.navbar{
+position:fixed;
+left:0;
+top:0;
+width:220px;
+height:100%;
+background:#2e7d32;
+padding-top:20px;
+}
+
+.navbar h2{
+color:white;
+text-align:center;
+margin-bottom:20px;
+}
+
+.navbar a{
+display:block;
+color:white;
+padding:12px;
+text-decoration:none;
+}
+
+.navbar a:hover{
+background:#1b5e20;
+}
+
+/* RIGHT HEADER */
+.header{
+position:fixed;
+top:0;
+right:0;
+width:calc(100% - 220px);
+padding:15px 30px;
+text-align:right;
+color:white;
+font-size:24px;
+font-weight:bold;
+background:rgba(0,0,0,0.4);
+}
+
+/* MAIN CONTAINER */
+.container{
+margin-left:220px;
+width:calc(100% - 220px);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* FORM BOX */
+.form-box{
+background:rgba(255,255,255,0.9);
+padding:30px;
+width:400px;
+border-radius:12px;
+box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+/* HEADING */
+.form-box h2{
+text-align:center;
+margin-bottom:20px;
+color:#2e7d32;
+}
+
+/* INPUT */
+input, select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LEFT NAVBAR -->
+<div class="navbar">
+    <h2>Menu</h2>
+
+    <a href="/home">Home</a>
+    <a href="/input">Crop Input</a>
+    <a href="/crop_recommend">Crop</a>
+    <a href="/fertilizer">Fertilizer Input</a>
+    <a href="/fertilizer_result">Fertilizer Result</a>
+    <a href="/crop_guide"> Guide</a>
+    <a href="/crop_guide_result"> Guide Result</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/about">About Us</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- RIGHT HEADER -->
+<div class="header">
+    AgroGuide 🌱
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <div class="form-box">
+        <h2>Fertilizer Recommendation</h2>
+
+        <form action="/get_fertilizer" method="POST">
+
+            <label>Crop Name</label>
+            <input type="text" name="crop" required>
+
+            <label>Soil Type</label>
+            <select name="soil_type" required>
+                <option value="">Select</option>
+                <option value="Black">Black</option>
+                <option value="Red">Red</option>
+                <option value="Alluvial">Alluvial</option>
+                <option value="Sandy">Sandy</option>
+                <option value="Loamy">Loamy</option>
+                <option value="Clay">Clay</option>
+            </select>
+
+            <label>Season</label>
+            <select name="season" required>
+                <option value="">Select</option>
+                <option value="Kharif">Kharif</option>
+                <option value="Rabi">Rabi</option>
+                <option value="Summer">Summer</option>
+            </select>
+
+            <button type="submit">Get Fertilizer</button>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

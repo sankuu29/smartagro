@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    display:flex;
+    height:100vh;
+    background:#f4f7f5;
+}
+
+/* NAVBAR */
+.navbar{
+    width:220px;
+    background:#1b5e20;
+    padding-top:20px;
+}
+
+.navbar h2{
+    color:white;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.navbar a{
+    display:block;
+    color:white;
+    padding:12px;
+    text-decoration:none;
+}
+
+.navbar a:hover{
+    background:#2e7d32;
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:flex-end;
+    padding:15px 30px;
+    background:#2e7d32;
+    color:white;
+    font-size:22px;
+}
+
+/* CONTENT */
+.container{
+    flex:1;
+    padding:30px;
+    overflow:auto;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* TITLE */
+.top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#2e7d32;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#2e7d32;
+    color:white;
+}
+
+/* RATING STYLE */
+.rating{
+    color:#f4b400;
+    font-size:18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Admin</h2>
+    <a href="/admin_dashboard">Dashboard</a>
+    <a href="/admin_users">View Users</a>
+    <a href="/admin_feedback">View Feedback</a>
+    <a href="/admin_crop_data">View Crop Data</a>
+    <a href="/admin_add_crop">Add Crop Data</a>
+    <a href="/admin_crop_guide">view crop guide</a>
+    <a href="/admin_add_crop_guide">Add Crop Guide</a>
+    <a href="/admin_logout">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+        AgroGuide Admin 🌱
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <div class="box">
+
+            <div class="top-row">
+                <h2>User Feedback 💬</h2>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Message</th>
+                    <th>Rating</th>
+                </tr>
+
+                {% for f in data %}
+                <tr>
+                    <td>{{ f[0] }}</td>
+                    <td>{{ f[1] }}</td>
+                    <td class="rating">
+                        {% for i in range(f[2]|int) %}
+                            ⭐
+                        {% endfor %}
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
